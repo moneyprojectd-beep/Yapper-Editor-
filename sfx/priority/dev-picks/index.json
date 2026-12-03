@@ -1,0 +1,24 @@
+{
+ "pack": "dev-picks",
+ "note": "Single sounds Dev sends himself. Dev's picks 2026-11-29.",
+ "takes": [
+  {
+   "file": "epic_whoosh.wav",
+   "label": "epic_whoosh",
+   "src_t": 0.015,
+   "dur": 2.0,
+   "peak_dbfs": -1.0,
+   "creator": "Pixabay: dragon-studio 'epic whoosh' (478371)",
+   "source": "~/Downloads/dragon-studio-epic-whoosh-478371.mp3"
+  },
+  {
+   "file": "click.wav",
+   "label": "click",
+   "src_t": 0.29,
+   "dur": 0.185,
+   "peak_dbfs": -1.9,
+   "creator": "Pixabay: ksjsbwuil 'click' (481191)",
+   "source": "~/Downloads/ksjsbwuil-click-0-481191.mp3"
+  }
+ ]
+}

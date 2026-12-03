@@ -1,0 +1,107 @@
+{
+ "pack": "pixel-beeps",
+ "source": "https://www.instagram.com/reel/DfWvqYMM7uA/",
+ "extracted": "Demucs no_vocals, 1066/2133/3200 Hz bed notched out (except tone file)",
+ "takes": [
+  {
+   "file": "pixel_blip_01.wav",
+   "src_t": 2.146,
+   "len_ms": 110,
+   "peak_db": -0.9
+  },
+  {
+   "file": "pixel_blip_02.wav",
+   "src_t": 2.536,
+   "len_ms": 110,
+   "peak_db": -0.7
+  },
+  {
+   "file": "pixel_blip_03.wav",
+   "src_t": 3.064,
+   "len_ms": 62,
+   "peak_db": -0.8
+  },
+  {
+   "file": "pixel_blip_04.wav",
+   "src_t": 3.23,
+   "len_ms": 62,
+   "peak_db": -0.9
+  },
+  {
+   "file": "pixel_blip_05.wav",
+   "src_t": 3.364,
+   "len_ms": 62,
+   "peak_db": -1.0
+  },
+  {
+   "file": "pixel_blip_06.wav",
+   "src_t": 3.816,
+   "len_ms": 110,
+   "peak_db": -0.8
+  },
+  {
+   "file": "pixel_blip_07.wav",
+   "src_t": 4.216,
+   "len_ms": 109,
+   "peak_db": -1.0
+  },
+  {
+   "file": "word_tok_01.wav",
+   "src_t": 1.111,
+   "len_ms": 77,
+   "peak_db": -5.7
+  },
+  {
+   "file": "word_tok_02.wav",
+   "src_t": 1.244,
+   "len_ms": 79,
+   "peak_db": -5.9
+  },
+  {
+   "file": "word_tok_03.wav",
+   "src_t": 1.377,
+   "len_ms": 78,
+   "peak_db": -5.7
+  },
+  {
+   "file": "word_tok_04.wav",
+   "src_t": 1.511,
+   "len_ms": 62,
+   "peak_db": -5.8
+  },
+  {
+   "file": "word_tok_05.wav",
+   "src_t": 2.844,
+   "len_ms": 77,
+   "peak_db": -5.9
+  },
+  {
+   "file": "word_tok_06.wav",
+   "src_t": 5.844,
+   "len_ms": 78,
+   "peak_db": -5.7
+  },
+  {
+   "file": "word_tok_07.wav",
+   "src_t": 5.977,
+   "len_ms": 77,
+   "peak_db": -5.9
+  },
+  {
+   "file": "pixel_blip_burst_box_hop.wav",
+   "src_t": 2.06,
+   "len_ms": 600
+  },
+  {
+   "file": "pixel_blip_burst_dots.wav",
+   "src_t": 3.59,
+   "len_ms": 730
+  },
+  {
+   "file": "tone_1066hz_bed.wav",
+   "src_t": 0.68,
+   "len_ms": 400,
+   "note": "band-passed 1066/2133/3200 Hz partials; loop it"
+  }
+ ]
+}

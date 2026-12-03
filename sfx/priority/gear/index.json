@@ -1,0 +1,123 @@
+{
+ "pack": "gear",
+ "creator": "Epidemic Sound: 'Mechanical, Click, Spin, Clocks 01' (Dev's pick, 2026-11-29)",
+ "source": "OBS screen recording of epidemicsound.com playback (~/Downloads/2026-11-29 13-59-12.mp4)",
+ "note": "Normalised to -1 dBFS peak. Epidemic Sound needs an active subscription to publish with it; the HQ file comes from Dev's Epidemic account.",
+ "click_gaps_ms": [
+  70,
+  75,
+  55,
+  60,
+  55,
+  60,
+  75,
+  80,
+  95,
+  100,
+  110,
+  120,
+  130,
+  145,
+  140,
+  165,
+  190
+ ],
+ "takes": [
+  {
+   "file": "gear_spin_down.wav",
+   "src_t": 2.005,
+   "dur": 1.81,
+   "clicks": 18
+  },
+  {
+   "file": "ticks/tick_01.wav",
+   "src_t": 2.005,
+   "dur": 0.06
+  },
+  {
+   "file": "ticks/tick_02.wav",
+   "src_t": 2.075,
+   "dur": 0.06
+  },
+  {
+   "file": "ticks/tick_03.wav",
+   "src_t": 2.15,
+   "dur": 0.06
+  },
+  {
+   "file": "ticks/tick_04.wav",
+   "src_t": 2.205,
+   "dur": 0.06
+  },
+  {
+   "file": "ticks/tick_05.wav",
+   "src_t": 2.265,
+   "dur": 0.06
+  },
+  {
+   "file": "ticks/tick_06.wav",
+   "src_t": 2.32,
+   "dur": 0.06
+  },
+  {
+   "file": "ticks/tick_07.wav",
+   "src_t": 2.38,
+   "dur": 0.06
+  },
+  {
+   "file": "ticks/tick_08.wav",
+   "src_t": 2.455,
+   "dur": 0.06
+  },
+  {
+   "file": "ticks/tick_09.wav",
+   "src_t": 2.535,
+   "dur": 0.06
+  },
+  {
+   "file": "ticks/tick_10.wav",
+   "src_t": 2.63,
+   "dur": 0.06
+  },
+  {
+   "file": "ticks/tick_11.wav",
+   "src_t": 2.73,
+   "dur": 0.06
+  },
+  {
+   "file": "ticks/tick_12.wav",
+   "src_t": 2.84,
+   "dur": 0.06
+  },
+  {
+   "file": "ticks/tick_13.wav",
+   "src_t": 2.96,
+   "dur": 0.06
+  },
+  {
+   "file": "ticks/tick_14.wav",
+   "src_t": 3.09,
+   "dur": 0.06
+  },
+  {
+   "file": "ticks/tick_15.wav",
+   "src_t": 3.235,
+   "dur": 0.06
+  },
+  {
+   "file": "ticks/tick_16.wav",
+   "src_t": 3.375,
+   "dur": 0.06
+  },
+  {
+   "file": "ticks/tick_17.wav",
+   "src_t": 3.54,
+   "dur": 0.06
+  },
+  {
+   "file": "ticks/tick_18.wav",
+   "src_t": 3.73,
+   "dur": 0.06
+  }
+ ]
+}

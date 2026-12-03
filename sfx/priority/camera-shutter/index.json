@@ -1,0 +1,141 @@
+{
+ "pack": "camera-shutter",
+ "creator": "@adrianrzen (CAMERA SHUTTER sound effects reel)",
+ "source": "https://www.instagram.com/reel/Dfrq67tpWsB/",
+ "note": "Extracted from the IG demo (AAC). Full-quality originals: comment SHUTTER on the reel.",
+ "takes": [
+  {
+   "file": "shutter_hard_click.wav",
+   "label": "shutter_hard_click",
+   "src_t": 0.02,
+   "dur": 0.5,
+   "peak_dbfs": -1.0
+  },
+  {
+   "file": "digital_shutter.wav",
+   "label": "digital_shutter",
+   "src_t": 1.855,
+   "dur": 0.405,
+   "peak_dbfs": -1.0
+  },
+  {
+   "file": "film_auto_winder.wav",
+   "label": "film_auto_winder",
+   "src_t": 3.485,
+   "dur": 0.63,
+   "peak_dbfs": -1.0
+  },
+  {
+   "file": "shutter_and_flash.wav",
+   "label": "shutter_and_flash",
+   "src_t": 4.945,
+   "dur": 2.2,
+   "peak_dbfs": -1.0
+  },
+  {
+   "file": "lens_shutter.wav",
+   "label": "lens_shutter",
+   "src_t": 7.45,
+   "dur": 0.43,
+   "peak_dbfs": -1.0
+  },
+  {
+   "file": "shutter_click.wav",
+   "label": "shutter_click",
+   "src_t": 9.15,
+   "dur": 0.225,
+   "peak_dbfs": -1.0
+  },
+  {
+   "file": "camera.wav",
+   "label": "camera",
+   "src_t": 9.945,
+   "dur": 0.42,
+   "peak_dbfs": -1.0
+  },
+  {
+   "file": "lens_autofocus_a_01.wav",
+   "label": "lens_autofocus_a",
+   "src_t": 11.05,
+   "dur": 0.95,
+   "peak_dbfs": -11.6
+  },
+  {
+   "file": "lens_autofocus_a_02.wav",
+   "label": "lens_autofocus_a",
+   "src_t": 12.3,
+   "dur": 0.495,
+   "peak_dbfs": -14.8
+  },
+  {
+   "file": "cam_shutter.wav",
+   "label": "cam_shutter",
+   "src_t": 13.12,
+   "dur": 0.33,
+   "peak_dbfs": -1.0
+  },
+  {
+   "file": "lens_autofocus_b_01.wav",
+   "label": "lens_autofocus_b",
+   "src_t": 14.055,
+   "dur": 0.195,
+   "peak_dbfs": -29.9
+  },
+  {
+   "file": "lens_autofocus_b_02.wav",
+   "label": "lens_autofocus_b",
+   "src_t": 14.42,
+   "dur": 0.8,
+   "peak_dbfs": -10.8
+  },
+  {
+   "file": "lens_autofocus_b_03.wav",
+   "label": "lens_autofocus_b",
+   "src_t": 15.535,
+   "dur": 0.255,
+   "peak_dbfs": -8.5
+  },
+  {
+   "file": "lens_autofocus_b_04.wav",
+   "label": "lens_autofocus_b",
+   "src_t": 16.09,
+   "dur": 0.415,
+   "peak_dbfs": -12.5
+  },
+  {
+   "file": "lens_autofocus_b_05.wav",
+   "label": "lens_autofocus_b",
+   "src_t": 16.72,
+   "dur": 0.85,
+   "peak_dbfs": -1.0
+  },
+  {
+   "file": "lens_autofocus_b_06.wav",
+   "label": "lens_autofocus_b",
+   "src_t": 17.705,
+   "dur": 0.12,
+   "peak_dbfs": -19.1
+  },
+  {
+   "file": "lens_autofocus_b_07.wav",
+   "label": "lens_autofocus_b",
+   "src_t": 18.58,
+   "dur": 1.84,
+   "peak_dbfs": -1.0
+  },
+  {
+   "file": "outro_kick.wav",
+   "label": "outro_kick",
+   "src_t": 20.52,
+   "dur": 0.985,
+   "peak_dbfs": -2.9
+  },
+  {
+   "file": "outro_ding.wav",
+   "label": "outro_ding",
+   "src_t": 21.77,
+   "dur": 0.822,
+   "peak_dbfs": -16.7
+  }
+ ]
+}
