@@ -14,7 +14,7 @@ These are Dev's (devgotmoney) own cutting rules, in his words where possible.
 3. **Eyes on the lens decide the picture.** Only use lines where the eyes are on the camera.
    If the eyes are on the lens the whole time, every take is usable and rule 2 decides.
    If a line exists only with the eyes off the lens (reading the phone, looking at a laptop, glancing sideways),
-   it can stay as **voice only** (`"vo": true`) and its picture MUST be covered by B-roll or a full-screen screenshot.
+   it can stay as **voice only** (`"vo": true`) and its picture MUST be covered by B-roll footage.
    If it can't be covered, drop it. Never show a talking head that isn't looking into the lens.
 4. **Strip redundancy.** Cut pauses and any repeated words or phrases, even small ones ("the the", "so so",
    "and I, and I think"). Cut lines that say the same thing twice in different words. Keep the stronger one.

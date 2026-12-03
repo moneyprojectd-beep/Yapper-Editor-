@@ -52,5 +52,6 @@ Tell Claude what you like and what you'd change. It saves your taste in `my-styl
 ## Credits
 
 Editing style, cutting rules, transition and sound design: devgotmoney.
-Fonts: Inter and Bodoni Moda (SIL Open Font License). Face model: Google MediaPipe (Apache 2.0).
+Fonts: Inter and Bodoni Moda (SIL Open Font License). Face model and person segmenter: Google MediaPipe (Apache 2.0).
+Person matte: Robust Video Matting (GPL-3.0), downloaded from its official release at install, not included here.
 Transcription: faster-whisper (MIT).

@@ -30,7 +30,7 @@ read this before you add or change any animation.
    - squash/stretch 5–12 % with the area kept, only on fast or landing objects,
    - exaggeration only on hero beats,
    - physical objects travel on arcs, UI moves in straight lines.
-6. **Scenes cut, elements move.** Scene changes (A-roll ↔ B-roll ↔ full screenshot) are hard cuts on a jump cut,
+6. **Scenes cut, elements move.** Scene changes (A-roll ↔ B-roll) are hard cuts on a jump cut,
    except at section turns where the light sweep goes (see `transitions.md`). Elements *inside* a scene move on curve A.
 7. **The talking head** gets one slow ease-in-out push (in, then out on the next take, ~4 %) per take, never a punch-in
    on the cut. Set `"push": 0` for a locked shot.

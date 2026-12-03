@@ -10,8 +10,8 @@ The captions are deliberately plain. All the design goes on the B-roll.
 - **Position:** just below the chin, in ONE fixed place for the whole video (measured from the face: ~60 px under
   the lowest chin position, usually y ≈ 1300–1350). Captions never jump around and never sit on the face.
   Override with `"caption_y": 1330` in plan.json.
-- **Hidden** under B-roll (the B-roll gets its designed text instead), under full-screen screenshots and while
-  screenshot cards sit in the chest area.
+- **Hidden** under B-roll (the B-roll gets its designed text instead), and while screenshot cards or graphics sit in
+  the chest area. Cards placed `behind` the speaker keep the captions.
 - Spelling comes from the transcript. Fix any word Whisper got wrong in `work/words_final.json` (`"w"`) before
   rendering: names, brands and numbers especially. Write numbers the way people read them ("$10k", "1.2M").
 - Silent: captions never get a sound effect.

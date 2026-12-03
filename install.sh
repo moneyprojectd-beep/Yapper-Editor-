@@ -51,7 +51,14 @@ else
   exit 1
 fi
 
+say "Models for cards behind the speaker"
+mkdir -p models
+[ -f models/rvm_mobilenetv3_fp32.onnx ] || curl -sSfL -o models/rvm_mobilenetv3_fp32.onnx \
+  https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3_fp32.onnx || echo "(will retry on first use)"
+[ -f models/selfie_segmenter.tflite ] || curl -sSfL -o models/selfie_segmenter.tflite \
+  https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite || echo "(will retry on first use)"
+
 say "4/4 Checking"
-.venv/bin/python -c "import faster_whisper, mediapipe, cv2, numpy, PIL; print('all good')" 2>/dev/null
+.venv/bin/python -c "import faster_whisper, mediapipe, cv2, numpy, PIL, onnxruntime; print('all good')" 2>/dev/null
 
 say "Done. Open Claude Code and say: edit my raw video <path-to-video>"

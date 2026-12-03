@@ -15,7 +15,7 @@ Read `work/words_final.json` (the words on the new timeline) and mark beats:
 | the line… | gets |
 |---|---|
 | names a thing, place or action you can film (desk, gym, laptop, city, client call, "I was editing at 2 am") | B-roll |
-| is voice-only (`vo`) because the eyes were off the lens | B-roll or a **full** screenshot (mandatory) |
+| is voice-only (`vo`) because the eyes were off the lens | B-roll footage (mandatory: only real B-roll covers a voice-only line) |
 | claims proof: a number, a result, views, money, followers, a message, a comment, a review | screenshot |
 | mentions a platform, app or document ("my Notion", "this DM", "the analytics") | screenshot |
 | runs 7+ seconds of plain talking head | consider a B-roll to reset attention |
@@ -72,18 +72,24 @@ Rules (Dev's):
 
 ## 4. Screenshots: "authentic" style
 
+**Every screenshot, card and graphic sits either BELOW THE CHIN or BEHIND the speaker. Never full screen, never over
+a blurred background** (Dev's rule). The speaker always stays on screen with them.
+
 | layout | where | captions |
 |---|---|---|
 | `chest` | 1–3 cards in the chest area just below the chin, crammed close together | hidden while the cards are up |
-| `beside` | one card next to the head at eye level, on the side with more room | stay |
-| `full` | one big card over a blurred, dimmed copy of the frame (a UI "scene") | hidden |
+| `behind` | tucked behind the speaker: one card above the head (its bottom edge behind the hair), or 2–3 cards either side of the head with their inner edges behind it. The speaker is cut out with a video matte and put back on top | stay (they're below the chin) |
+
+`behind` builds a person matte the first time it's used (`scripts/matte.py`: Robust Video Matting gated by MediaPipe's
+person segmenter, ~2 min per minute of video). Keep the important part of a card (the number, the key line) away from
+the edge that tucks behind the head, and crop tight so it reads at phone size.
 
 Motion (all built in, Dev's principles):
 - Cards rise in ~150 px and scale 94 → 100 % on **curve A** (slow start, fast middle, long slow end) in 0.5 s,
   staggered 0.08 s, with a little motion blur (7 sub-frames, 90° shutter). Never a linear or static move.
 - While held they drift (scale +0.6 %/s). Holds never freeze.
 - `"flash": true` = a sudden 2-frame full-white flash on the cards as they land. No fade in or out.
-- `"zoom"` (full layout): ease in, hold, then a slow 0.9 s curve-A push into the one thing that matters
+- `"zoom"`: ease in, hold, then a slow 0.9 s curve-A push (max 1.3x, in place) into the one thing that matters
   (`focus` = x,y on the card, 0–1), then hold so it can be read.
 - Exit: a hard cut on a jump cut. Scenes cut, elements move.
 - Never squash an image. Crop tight on the part that matters with `"crop": [[x0, y0, x1, y1]]` (0–1 per card).
@@ -95,8 +101,8 @@ When the script explains a concept, the clearest visual is often the concept its
 object for the video's core idea and bring it back each time the idea returns (Dev's law: one metaphor object per
 framework). Built in today: `graphic` with `mode` "race" (two progress bars: one steady, one jumps to 80 % then crawls,
 both finish together) and "jump" (one bar jumps 0 → `to` % fast, with a short label in the speaker's own words).
-Layout `full` (over a blurred, dimmed frame: use it to cover voice-only lines and as the hook's visual jolt) or `chest`
-(white card under the chin; captions hide while it's up). It rises in on curve A with motion blur, ticks on each 10 %,
+Layout `behind` (above the head, bottom edge tucked behind the hair: great as the hook's visual jolt) or `chest`
+(white card under the chin; captions hide while it's up). Never full screen. It rises in on curve A with motion blur, ticks on each 10 %,
 and the bars land with a soft pop. Time it so the moment of truth lands ON the word (`start_word` + `dur`: e.g. both
 bars hit 100 % on "…the same **time**").
 
@@ -112,14 +118,14 @@ visual that makes it obvious. Nothing flashy: white cards, Inter, black and one 
   "push": 0.04,
   "center": true,
   "beats": [
-    {"type": "graphic", "mode": "race", "layout": "full", "from_word": 0, "to_word": 30, "start_word": 10, "dur": 4.35},
+    {"type": "graphic", "mode": "race", "layout": "behind", "from_word": 0, "to_word": 30, "start_word": 10, "dur": 4.35},
     {"type": "graphic", "mode": "jump", "to": 80, "label": "0 → 80% in one shot", "from_word": 85, "to_word": 97, "start_word": 88},
     {"type": "broll", "from_word": 12, "to_word": 25, "asset": "assets/broll1.mp4", "asset_in": 1.5,
      "focus": [0.5, 0.4],
      "text": {"style": "sandwich", "top": "the one", "hero": "system", "bottom": "that scales"}},
     {"type": "screenshot", "from_word": 30, "to_word": 44, "assets": ["assets/shot1.png", "assets/shot2.png"],
      "layout": "chest", "flash": true, "crop": [[0, 0.05, 1, 0.55], null]},
-    {"type": "screenshot", "from_word": 50, "to_word": 61, "assets": ["assets/dm.png"], "layout": "full",
+    {"type": "screenshot", "from_word": 50, "to_word": 61, "assets": ["assets/dm.png"], "layout": "behind",
      "zoom": {"at_word": 55, "focus": [0.5, 0.72], "amount": 1.5}},
     {"type": "transition", "at_word": 62, "kind": "sweep"}
   ]

@@ -21,7 +21,7 @@ plan.json (all times come from work/words_final.json word indexes (written by ve
   ]
 }
 Text styles: sandwich | kicker | serif | quote  (see references/broll-and-screenshots.md)
-Screenshot layouts: chest | beside | full
+Screenshot + graphic layouts: chest (below the chin) | behind (tucked behind the speaker's head/shoulders, person matte)
 Transition kinds: sweep (film-burn light sweep + white flash) | flash (white flash only)
 """
 import argparse, os, sys
@@ -72,7 +72,7 @@ def span(b):
         k = int(b['to_word'])
         e = WO[k + 1]['s'] - 1 / FPS if k + 1 < len(WO) else DUR
     a, e = snap(max(0.0, a)), snap(min(DUR, e))
-    if b['type'] == 'broll' or b.get('layout') == 'full':  # a cover that touches a voice-only line covers ALL of it
+    if b['type'] == 'broll':                           # a B-roll that touches a voice-only line covers ALL of it
         for s_ in SEGS:
             if s_['vo'] and a < s_['out_out'] and e > s_['out_in']:
                 a, e = min(a, s_['out_in']), max(e, s_['out_out'])
@@ -319,10 +319,29 @@ class Broll:
                 over(img, sp, int(W / 2 + x), int(self.ty + y))
 
 
+def norm_layout(b):
+    """Dev (2026-12-03): screenshots, cards and graphics sit BELOW THE CHIN (chest) or BEHIND the speaker (behind).
+    Never full screen over a blurred background."""
+    lay = b.get('layout', 'chest')
+    if lay not in ('chest', 'behind'):
+        print(f'  ! layout "{lay}" is not used in this style: placed "behind" the speaker instead')
+        lay = 'behind'
+    return lay
+
+
+def head_box(a, e):
+    """Median head top, chin, face centre and face width (output px) over a beat."""
+    ts = np.arange(a, max(e, a + 0.1), 0.1)
+    top = [v for v in (face_px(t, 'top') for t in ts) if v]; chin = [v for v in (face_px(t, 'chin') for t in ts) if v]
+    cx = [v for v in (face_px(t, 'cx') for t in ts) if v]
+    top = float(np.median(top)) if top else H * 0.25; chin = float(np.percentile(chin, 90)) if chin else H * 0.62
+    return top, chin, (float(np.median(cx)) if cx else W / 2), 0.6 * (chin - top)
+
+
 class Shots:
     """Authentic screenshot cards: rise in on curve A with motion blur, hold with drift, sudden 2-frame flash, cut out on a jump cut."""
     def __init__(self, b):
-        self.a, self.e = span(b); self.b = b; self.layout = b.get('layout', 'chest')
+        self.a, self.e = span(b); self.b = b; self.layout = norm_layout(b)
         crops = b.get('crop', [None] * len(b['assets']))
         imgs = []
         for pth, cr in zip(b['assets'], crops):
@@ -332,21 +351,23 @@ class Shots:
             imgs.append(im)
         n = len(imgs)
         t0 = self.a
-        chin = [face_px(t, 'chin') for t in np.arange(self.a, self.e, 0.1)]; chin = [c for c in chin if c]
-        top = [face_px(t, 'top') for t in np.arange(self.a, self.e, 0.1)]; top = [c for c in top if c]
-        fcx = [face_px(t, 'cx') for t in np.arange(self.a, self.e, 0.1)]; fcx = [c for c in fcx if c]
-        chin = float(np.percentile(chin, 90)) if chin else 1250; fcx = float(np.median(fcx)) if fcx else W / 2
-        if self.layout == 'full':
-            boxw, boxh, cy, cxs = 920, 1500, H * 0.46, [W / 2]
-        elif self.layout == 'beside':
-            boxw, boxh = 400, 560
-            side = -1 if fcx > W / 2 else 1
-            cxs = [np.clip(fcx + side * 330, 230, W * 0.82 - 210)]; cy = float(np.median(top)) + 260 if top else 700
-        else:  # chest
+        htop, chin, fcx, fw = head_box(self.a, self.e)
+        top_room = htop + 40 - H * 0.07                 # space above the head (card bottom tucks 40 px behind the hair)
+        if self.layout == 'behind':
+            if n == 1 and top_room >= 260:              # one card: above the head, its bottom edge behind the hair
+                boxw, boxh = 620, min(520, top_room)
+                cxs, cys = [fcx], [htop + 40 - boxh / 2]
+            else:                                       # cards either side of the head, inner edge tucked behind it
+                boxw, boxh = 400, 460
+                off = fw / 2 + boxw * 0.38
+                cxs = [fcx - off, fcx + off, fcx][:max(n, 1)]
+                cys = [htop + boxh * 0.30, htop + boxh * 0.30 + 30, htop + 40 - min(boxh, max(200, top_room)) / 2][:max(n, 1)]
+        else:  # chest: below the chin
             boxw = 780 if n == 1 else (400 if n == 2 else 300); boxh = 560
-            cy = min(chin + 70 + boxh / 2, H * 0.80 - boxh / 2 + 40)
+            cy0 = min(chin + 70 + boxh / 2, H * 0.80 - boxh / 2 + 40)
             step = boxw * 0.86
             cxs = [W / 2 + (k - (n - 1) / 2) * step for k in range(n)]
+            cys = [cy0 + (k % 2) * (26 if n > 1 else 0) for k in range(n)]
         self.cards = []
         for k, im in enumerate(imgs):
             s = min(boxw / im.width, boxh / im.height)
@@ -356,19 +377,16 @@ class Shots:
             a = im.split()[3].point(lambda v: v) if im.mode == 'RGBA' else None
             card = Image.new('RGBA', im.size, (0, 0, 0, 0)); card.paste(im, (0, 0), m)
             card = with_shadow(card, blur=16, alpha=0.30, dy=6, pad=34)
-            yoff = (k % 2) * 26 if self.layout == 'chest' and n > 1 else 0
-            self.cards.append(dict(img=rgba(card), cx=cxs[k % len(cxs)], cy=cy + yoff, t=t0 + 0.08 * k))
+            self.cards.append(dict(img=rgba(card), cx=float(np.clip(cxs[k % len(cxs)], card.width / 2 - 30, W - card.width / 2 + 30)),
+                                   cy=float(max(H * 0.07 + card.height / 2 - 34, cys[k % len(cys)])), t=self.a + 0.08 * k))
         self.land = self.cards[-1]['t'] + 0.5
         self.flash = b.get('flash', False)
         self.zoom = b.get('zoom')
         if self.zoom:
             self.zt = word_t(self.zoom['at_word']) if 'at_word' in self.zoom else self.a + 0.8
-        if self.layout == 'full':
-            ev(self.a, 'scene_in')
-        else:
-            ev(self.a, 'card_in', n=n)
-            for c in self.cards[1:]:
-                ev(c['t'] + 0.25, 'card_tick')
+        ev(self.a, 'card_in', n=n)
+        for c in self.cards[1:]:
+            ev(c['t'] + 0.25, 'card_tick')
         if self.flash:
             ev(self.land, 'card_flash')
         if self.zoom:
@@ -379,9 +397,6 @@ class Shots:
         return any(c['t'] <= t < c['t'] + 0.55 for c in self.cards) or (self.zoom and self.zt <= t < self.zt + 0.95)
 
     def draw(self, img, base, t):
-        if self.layout == 'full':
-            bg = cv2.GaussianBlur((base * 255).astype(np.uint8), (0, 0), 28).astype(np.float32) / 255
-            img[:] = bg * 0.42
         zp = prog(t, self.zt, 0.9, A) if self.zoom else 0.0      # ease out, hold, slow push into the one focus, hold
         for c in self.cards:
             if t < c['t']:
@@ -395,8 +410,8 @@ class Shots:
                 fx, fy = self.zoom.get('focus', [0.5, 0.5])
                 ox, oy = 34 + fx * (w - 68), 34 + fy * (h - 68)          # focus point on the card (34 = shadow pad)
                 sx0, sy0 = cx + (ox - w / 2) * sc0, cy + (oy - h / 2) * sc0
-                ax, ay = sx0 + (W / 2 - sx0) * zp, sy0 + (H * 0.45 - sy0) * zp
-                sc = sc0 * (1 + (float(self.zoom.get('amount', 1.4)) - 1) * zp)
+                ax, ay = sx0, sy0                           # push into the focus where the card is (it never leaves its place)
+                sc = sc0 * (1 + (min(1.3, float(self.zoom.get('amount', 1.2))) - 1) * zp)
                 M2 = affine(ax, ay, sc, sc, ox, oy)
             else:
                 M2 = affine(cx, cy, sc0, sc0, w / 2, h / 2)
@@ -421,11 +436,16 @@ class Bars:
         self.tag = b.get('label', f'0 → {int(self.to * 100)}%')
         chin = [face_px(t, 'chin') for t in np.arange(self.a, self.e, 0.1)]; chin = [c for c in chin if c]
         chin = float(np.percentile(chin, 90)) if chin else 1250
-        self.layout = b.get('layout', 'chest')
+        self.layout = norm_layout(b)
         self.cw = 860; self.chh = 250 if self.mode == 'race' else 190
-        self.cy = min(chin + 60 + self.chh / 2, H * 0.82 - self.chh / 2) if self.layout == 'chest' else H * 0.46
-        self.zoom = 1.12 if self.layout == 'full' else 1.0
-        ev(self.a, 'scene_in' if self.layout == 'full' else 'card_in', n=1)
+        if self.layout == 'chest':
+            self.cy = min(chin + 60 + self.chh / 2, H * 0.82 - self.chh / 2); self.zoom = 1.0
+        else:                                            # above the head, bottom edge tucked behind the hair
+            htop, _c, self.fcx, _fw = head_box(self.a, self.e)
+            room = htop + 40 - H * 0.07
+            self.zoom = float(np.clip(room / (self.chh + 68), 0.6, 0.9))
+            self.cy = htop + 40 - (self.chh + 68) * self.zoom / 2
+        ev(self.a, 'card_in', n=1)
         if self.mode == 'race':
             for k in range(1, 9):                       # one tick per 10 % while bar 2 jumps
                 ev(self.t0 + self.dur * 0.18 * B_inv(k / 8), 'bar_tick')
@@ -474,9 +494,6 @@ class Bars:
         return self.a <= t < self.a + 0.55
 
     def draw(self, img, base, t):
-        if self.layout == 'full':                       # a UI "scene": the frame itself, blurred and dimmed behind the card
-            bg = cv2.GaussianBlur((base * 255).astype(np.uint8), (0, 0), 28).astype(np.float32) / 255
-            img[:] = bg * 0.42
         p = prog(t, self.a, 0.5, A)
         sc = self.zoom * (0.94 + 0.06 * p) * (1 + 0.005 * max(0.0, t - self.a - 0.5))
         sp = self.card(t); h, w = sp.shape[:2]
@@ -553,16 +570,25 @@ for bb in BROLLS:
 # off-lens (vo) segments must be covered
 for s in SEGS:
     if s['vo']:
-        cov = ([(x.a, x.e) for x in BROLLS] + [(x.a, x.e) for x in SHOTS if x.layout == 'full']
-               + [(x.a, x.e) for x in GRAPHICS if x.layout == 'full'])
+        cov = [(x.a, x.e) for x in BROLLS]                  # only real B-roll footage covers a voice-only line
         bad = [t for t in np.arange(s["out_in"] + 0.01, s["out_out"] - 0.01, 0.1) if not any(a - 1e-3 <= t < e + 1e-3 for a, e in cov)]
         if bad:
-            print(f'  ! S{s["k"]:02d} is voice-only (eyes off the lens) but {len(bad) / 10:.1f} s of it is not covered by B-roll / a full screenshot')
+            print(f'  ! S{s["k"]:02d} is voice-only (eyes off the lens) but {len(bad) / 10:.1f} s of it is not covered by B-roll')
+
+
+CUR = {'matte': None}
+MATTE_W, MATTE_H = 720, 1280
+
+
+def matte_out(m, t):
+    """Warp a matte frame (720x1280, same picture as the plate) through the A-roll's crop, like aroll()."""
+    cw, ch, x0, y0 = crop_box(t); k = MATTE_W / PW
+    M2 = np.array([[W / (cw * k), 0, -x0 * W / cw], [0, H / (ch * k), -y0 * H / ch]], np.float32)
+    return cv2.warpAffine(m, M2, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(np.float32) / 255
 
 
 def caption_hidden(t):
-    return (any(x.a <= t < x.e for x in BROLLS) or any(x.a <= t < x.e for x in SHOTS if x.layout in ('full', 'chest'))
-            or any(x.a <= t < x.e for x in GRAPHICS)
+    return (any(x.a <= t < x.e for x in BROLLS) or any(x.a <= t < x.e for x in SHOTS + GRAPHICS if x.layout == 'chest')
             or not PLAN.get('captions', True))
 
 
@@ -571,9 +597,13 @@ def compose(base, t, fi):
     img = br.frame(t) if br else base.copy()
     if br:
         br.draw_text(img, t)
+    behind = False
     for s in SHOTS + GRAPHICS:
         if s.a <= t < s.e:
-            s.draw(img, base, t)
+            s.draw(img, base, t); behind = behind or s.layout == 'behind'
+    if behind and not br and CUR['matte'] is not None:   # the speaker in front: cards sit behind head and shoulders
+        a_ = CUR['matte'][..., None]
+        img[:] = img * (1 - a_) + base * a_
     if not caption_hidden(t):
         c = next((c for c in CARDS if c[0] <= t < c[1]), None)
         if c and c[2]:
@@ -587,6 +617,14 @@ def main():
     name = os.path.basename(P['root'].rstrip('/'))
     out = os.path.join(WD, 'picture.mp4') if (f0 == 0 and f1 == NF) else os.path.join(WD, f'picture_{f0}_{f1}.mp4')
     rd = frame_reader(os.path.join(WD, 'aroll_cut.mp4'), PW, PH, start=f0 / FPS)
+    mrd = None
+    if any(x.layout == 'behind' for x in SHOTS + GRAPHICS):
+        mf = os.path.join(WD, 'matte.mkv')
+        if not os.path.exists(mf) or os.path.getmtime(mf) < os.path.getmtime(os.path.join(WD, 'aroll_cut.mp4')):
+            print('  building the person matte (for cards behind the speaker)')
+            import subprocess
+            subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'matte.py'), P['root']], check=True)
+        mrd = frame_reader(mf, MATTE_W, MATTE_H, start=f0 / FPS, pix='gray')
     wr = frame_writer(out, fps=FPS)
     thumbs = []
     for fi in range(f0, f1):
@@ -595,6 +633,9 @@ def main():
             break
         t = fi / FPS
         base = aroll(fr, t).astype(np.float32) / 255
+        if mrd is not None:
+            mm = next(mrd, None)
+            CUR['matte'] = matte_out(mm, t) if mm is not None else None
         if not ARGS.draft and any(s.a <= t < s.e and s.moving(t) for s in SHOTS + GRAPHICS):
             # 7 sub-frames over a 90-degree shutter (1/120 s): a little motion blur, never a smear
             out_img = sum(compose(base, min(max(t + d, 0.0), DUR - 1e-3), fi) for d in np.linspace(-1 / 240, 1 / 240, 7)) / 7

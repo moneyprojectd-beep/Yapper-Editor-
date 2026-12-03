@@ -23,7 +23,7 @@ Every sound comes from `sfx/priority/` (Dev's own picks; `sfx/priority/README.md
 
 | event | sound | level | bus |
 |---|---|---|---|
-| hard cut A-roll → B-roll / full screenshot | `dev-picks/click.wav` (Dev's default click), rotating with `premium-green/button_2` | −25 dB | lite |
+| hard cut A-roll → B-roll | `dev-picks/click.wav` (Dev's default click), rotating with `premium-green/button_2` | −25 dB | lite |
 | back to A-roll | same clicks | −27 dB | lite |
 | screenshot card pops in | one subtle camera shutter (`shutter_click`, `lens_shutter`, `cam_shutter`, `shutter_hard_click`, `digital_shutter`, rotating) | −25 dB | lite |
 | more cards landing in a group | one gear tooth tick per card (`gear/ticks/tick_NN`) | −27 dB | lite |

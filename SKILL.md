@@ -16,6 +16,8 @@ Built on devgotmoney's editing rules. The order of importance: **the cut > the c
 3. **Design only on B-roll** (`references/broll-and-screenshots.md`): one small, tight text block in the speaker's
    own words, landing as spoken. Never invent footage, UI or numbers: **ask the user for every asset.**
 4. **Authentic screenshots**: real proof cards, curve-A entry with a little motion blur, 2-frame flash, hard cut out.
+   Every screenshot, card and graphic sits **below the chin or behind the speaker** (person matte), never full
+   screen and never over a blurred background. Voice-only lines are covered by real B-roll only.
 5. **One transition**: the devgotmoney light sweep + white flash (`references/transitions.md`), section turns only.
 6. **Motion** (`references/motion.md`): Dev's curve A, breathing space, nothing linear, nothing static, nothing too fast.
 7. **Sound** (`references/sound.md`): Dev's priority SFX only, one per graphic event, muffled, captions silent,
@@ -96,7 +98,7 @@ When the user approves something ("love this", "keep it like that") or corrects 
 its rules beat the defaults here.
 
 ## Files
-- `scripts/analyze.py` · `cut.py` · `verify.py` · `render.py` · `sfx.py` · `common.py` (curves, fonts, compositing)
+- `scripts/analyze.py` · `cut.py` · `verify.py` · `render.py` · `sfx.py` · `matte.py` (person cut-out for `behind`) · `common.py`
 - `references/` cutting · captions · broll-and-screenshots · motion · transitions · sound
 - `review/` DGM Review: the local review room (frame notes, drawings, versions) · `sfx/priority/` Dev's SFX packs (role table in its README.md) · `fonts/` Inter + Bodoni Moda (OFL)
 - `models/face_landmarker.task` (Google MediaPipe, Apache 2.0) for eye contact and chin tracking
