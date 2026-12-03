@@ -1,3 +1,5 @@
+![The Yapper Editor](assets/banner.jpg)
+
 # The Yapper Editor
 
 A Claude Code skill by **devgotmoney**. Drop in a raw talking-head video ("yapping" into your phone, retakes and all)
