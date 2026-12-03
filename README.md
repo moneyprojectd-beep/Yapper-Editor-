@@ -18,7 +18,7 @@ and get back a finished 9:16 reel:
 
 ## Install (once)
 
-You need [Claude Code](https://claude.com/claude-code), Python 3.10+ and ffmpeg.
+You need [Claude Code](https://claude.com/claude-code), Python 3.10+, ffmpeg and Node.js 18+ (for the review room).
 
 ```bash
 git clone https://github.com/moneyprojectd-beep/Yapper-Editor-.git yapper-editor
@@ -36,7 +36,9 @@ anything is missing.
 1. Film yourself talking. Retakes are fine: just say the line again, the skill keeps the last good one.
 2. Open Claude Code and say: **"edit my raw video ~/Videos/raw.mov"** (or type `/yapper-editor`).
 3. Claude cuts it, then sends you a list of B-roll / screenshots to drop into the `assets/` folder.
-4. Say "done", and you get `out/<name>_final.mp4`.
+4. Say "done", and your reel opens in **DGM Review**, a private review room on your own computer.
+5. Leave notes right on the frames (type, draw, mark a range), press **Send to Claude**, and Claude fixes them.
+   Every round stacks as a new version. The finished file is in `out/<name>_final.mp4`.
 
 Tell Claude what you like and what you'd change. It saves your taste in `my-style.md` and uses it on every video.
 

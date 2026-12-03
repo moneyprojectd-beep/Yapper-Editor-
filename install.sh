@@ -17,6 +17,11 @@ if ! command -v ffmpeg >/dev/null 2>&1 || ! command -v ffprobe >/dev/null 2>&1; 
 fi
 ffmpeg -version | head -1
 
+if ! command -v node >/dev/null 2>&1; then
+  echo "Node.js is missing (needed for DGM Review, the review room). Install it: brew install node, or https://nodejs.org"
+  echo "The editor still works without it; you just won't get the review room."
+fi
+
 say "2/4 Putting the skill where Claude Code finds it"
 REAL_DEST="$( [ -d "$DEST" ] && cd "$DEST" && pwd -P || echo "$DEST")"
 if [ "$(cd "$SRC" && pwd -P)" != "$REAL_DEST" ]; then
@@ -25,7 +30,7 @@ if [ "$(cd "$SRC" && pwd -P)" != "$REAL_DEST" ]; then
     echo "$DEST already exists; updating its files (your my-style.md is kept)."
   fi
   mkdir -p "$DEST"
-  rsync -a --exclude '.venv' --exclude '.git' --exclude 'my-style.md' "$SRC/" "$DEST/"
+  rsync -a --exclude '.venv' --exclude '.git' --exclude 'my-style.md' --exclude 'review/data' --exclude 'review/config.json' "$SRC/" "$DEST/"
 fi
 cd "$DEST"
 

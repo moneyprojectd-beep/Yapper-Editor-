@@ -72,9 +72,22 @@ right 18 % / bottom 28 % except the captions. Fix, then `python scripts/render.p
 `python scripts/sfx.py <project>` → `out/<project>_final.mp4`. Check the cue list it prints against
 `references/sound.md`.
 
-### 8. Deliver
-Tell the user: the final file path, the length (raw → cut), what was cut (retakes, ums, pauses), any line you had to
-drop or cover and why, and the beats you added. Ask what they'd change.
+### 8. Deliver in DGM Review (the review room)
+Show every draft in **DGM Review**, a local Frame.io-style review room that ships in `review/` (needs Node.js 18+, no
+other installs): `node <skill>/review/review.mjs show <project>/out/<project>_final.mp4`. It starts the room if it's not
+running, adds the project folder, opens the draft in the user's browser and prints the link. Give the user that link
+(not the file) plus: the length (raw → cut), what was cut (retakes, ums, pauses), any line you had to drop or cover and
+why, and the beats you added. Tell them to leave notes on the frames (click the timeline, type; draw, mark a range,
+drop a file on the frame) and press **Send to Claude**.
+Each new round renders as `<project>_final_v2.mp4`, `_v3`… in the same `out/` folder, so the rounds stack as versions.
+
+**When the user says they left notes:**
+1. `node <skill>/review/review.mjs inbox`, then `node <skill>/review/review.mjs notes <vid or file name>`.
+2. Open every snapshot JPG it lists (the frame with their drawing) and every attached file before changing anything.
+3. Fix each note, re-render, `show` the new version, then mark each fixed note:
+   `node <skill>/review/review.mjs done <vid> <note id> "what changed"`. Never mark a note done that you didn't fix.
+   To ask them something on a note: `review.mjs reply <vid> <note id> "question"`.
+If Node.js isn't installed, tell the user (`brew install node` / nodejs.org) and give the MP4 path meanwhile.
 
 ## Learn the creator's taste (always)
 When the user approves something ("love this", "keep it like that") or corrects something ("captions too low",
@@ -85,5 +98,5 @@ its rules beat the defaults here.
 ## Files
 - `scripts/analyze.py` · `cut.py` · `verify.py` · `render.py` · `sfx.py` · `common.py` (curves, fonts, compositing)
 - `references/` cutting · captions · broll-and-screenshots · motion · transitions · sound
-- `sfx/priority/` Dev's SFX packs (role table in its README.md) · `fonts/` Inter + Bodoni Moda (OFL)
+- `review/` DGM Review: the local review room (frame notes, drawings, versions) · `sfx/priority/` Dev's SFX packs (role table in its README.md) · `fonts/` Inter + Bodoni Moda (OFL)
 - `models/face_landmarker.task` (Google MediaPipe, Apache 2.0) for eye contact and chin tracking

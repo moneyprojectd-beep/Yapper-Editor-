@@ -1,0 +1,19 @@
+{
+ "port": 7790,
+ "roots": [],
+ "skipDirs": [
+  "venv",
+  ".venv",
+  "node_modules",
+  "models",
+  "__pycache__",
+  ".git",
+  "fonts",
+  "work",
+  "frames",
+  "track",
+  "sfx"
+ ],
+ "ffmpeg": "ffmpeg",
+ "ffprobe": "ffprobe"
+}
